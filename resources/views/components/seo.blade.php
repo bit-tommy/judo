@@ -46,15 +46,15 @@
         'sport' => ['Judo', 'Bojová umění'],
         'address' => [
             '@type' => 'PostalAddress',
-            'streetAddress' => 'Československé armády 363',
-            'addressLocality' => 'Odolena Voda',
-            'postalCode' => '250 70',
+            'streetAddress' => 'Svažitá 52',
+            'addressLocality' => 'Kladno',
+            'postalCode' => '273 09',
             'addressCountry' => 'CZ',
         ],
         'geo' => [
             '@type' => 'GeoCoordinates',
-            'latitude' => 50.2297614,
-            'longitude' => 14.4126358,
+            'latitude' => 50.1690175,
+            'longitude' => 14.1052325,
         ],
         'location' => [
             [

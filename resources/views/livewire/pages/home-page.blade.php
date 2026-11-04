@@ -341,8 +341,8 @@ class extends Component {}; ?>
       <div class="contact-name">ŠKOLA BOJOVÝCH UMĚNÍ – RUBIDÓ, z.s.</div>
       <p class="contact-detail">
         <strong>IČ:</strong> 24925454<br>
-        Československé armády 363<br>
-        Odolená Voda, 250 70<br><br>
+        Svažitá 52<br>
+        Kladno, 273 09<br><br>
         <strong>Oddíl:</strong> JC Raion-Ryu<br>
         <strong>Web:</strong> judopraha.eu<br>
         <strong>Č. účtu:</strong> 2703495387/2010
@@ -354,8 +354,8 @@ class extends Component {}; ?>
       <p class="contact-detail">
         <strong>IČ:</strong> 76621723<br>
         <strong>Tel:</strong> <a href="tel:+420777166156" class="contact-link">777 166 156</a><br>
-        Československé armády 363<br>
-        Odolená Voda, 250 70<br><br>
+        Svažitá 52<br>
+        Kladno, 273 09<br><br>
         Škola bojových umění Rubidó<br>
         Oddíl JC Raion-Ryu
       </p>
