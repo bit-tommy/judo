@@ -10,6 +10,9 @@ use Livewire\Volt\Volt;
 // Main pages
 Volt::route('/', 'pages.home-page')->name('home');
 
+// Náhled nového designu (layout cinematic) ke schválení klientem — noindex, mimo sitemap.
+Volt::route('/v2', 'pages.home-v2')->name('home.v2');
+
 // Dynamický sitemap – jen živé (neredirektující) stránky.
 Route::get('/sitemap.xml', function () {
     $pages = [

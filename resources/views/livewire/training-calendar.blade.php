@@ -14,9 +14,18 @@ use Livewire\Volt\Component;
  * Vlastní formulář žije v samostatné komponentě <livewire:inquiry-form />;
  * kalendář do něj jen předvyplňuje výběr přes Livewire událost
  * `inquiry-prefill` (viz book() v Alpine níže).
+ *
+ * Náhled nového designu (/v2, layout cinematic) má formulář jednou v layoutu
+ * v <dialog> a vkládá kalendář s :inline-form="false": formulář se pod
+ * kalendářem nevykreslí, „Objednat" je [data-inquiry] spouštěč dialogu
+ * (typ i datum předvyplní layout) a odkazy jsou bez wire:navigate, protože
+ * ostatní stránky jsou na jiném layoutu.
  */
 new class extends Component
 {
+    /** false = formulář je v dialogu layoutu (nový design), ne pod kalendářem. */
+    public bool $inlineForm = true;
+
     public function with(): array
     {
         return [
@@ -135,7 +144,7 @@ new class extends Component
             <div class="detail-train-loc">
               <span x-text="ev.dates"></span><span x-show="ev.place"> · <span x-text="ev.place"></span></span>
             </div>
-            <a class="detail-book" href="{{ route('events') }}" wire:navigate>Více o akcích &rarr;</a>
+            <a class="detail-book" href="{{ route('events') }}" @if ($inlineForm) wire:navigate @endif>Více o akcích &rarr;</a>
           </div>
         </template>
 
@@ -152,9 +161,15 @@ new class extends Component
               <span class="detail-flag extra" x-show="t.extra && !t.cancelled">Mimořádný</span>
             </div>
             <div class="detail-train-loc" x-text="t.loc"></div>
-            <button type="button" class="detail-book" x-show="!t.cancelled && t.form" @click="book(detail.iso, t)">
-              Objednat na tento trénink &rarr;
-            </button>
+            @if ($inlineForm)
+              <button type="button" class="detail-book" x-show="!t.cancelled && t.form" @click="book(detail.iso, t)">
+                Objednat na tento trénink &rarr;
+              </button>
+            @else
+              <button type="button" class="detail-book" x-show="!t.cancelled && t.form" data-inquiry :data-training="t.form" :data-date="detail?.iso">
+                Objednat na tento trénink &rarr;
+              </button>
+            @endif
           </div>
         </template>
       </div>
@@ -162,7 +177,9 @@ new class extends Component
   </div>
 
   {{-- ─── INQUIRY FORM (sdílená komponenta) ─── --}}
-  <livewire:inquiry-form />
+  @if ($inlineForm)
+    <livewire:inquiry-form />
+  @endif
 
   @assets
   <script>
