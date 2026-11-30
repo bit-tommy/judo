@@ -3,15 +3,17 @@
     Big Shoulders Display + Public Sans, krémová + červená, hero se slideshow a plaketou,
     rodokmen, červený pás s pozvánkou, formulář v <dialog>.
 
-    Zatím ho používá jen náhled /v2 (pages.home-v2), který si klient prohlíží na ostrém
-    webu — všechny ostatní stránky jsou dál na layoutu `landing`. Proto:
-      • žádný odkaz tady ani na /v2 nesmí mít wire:navigate — SPA výměna stránky
-        nechá v <head> styly obou layoutů a stránky by se rozsypaly (Livewire staré
-        <style> neodebírá); skript před @livewireScripts proto wire:navigate
-        ze serverem vykreslených odkazů (cookie lišta apod.) odebere,
-      • noindex se předává z Volt stránky (['noindex' => true]),
-      • kotvy a preload hero fotky jsou navázané na routu home.v2 — při přepnutí
-        nového designu na „/" je přepni na home.
+    Zatím ho používá jen náhled /v2 (home.v2 + routy v2.*, stránky pages/home-v2
+    a pages/v2/*), který si klient prohlíží na ostrém webu — živé stránky jsou dál
+    na layoutu `landing`. Proto:
+      • odkazy v náhledu vedou na /v2 stránky a žádný nesmí mít wire:navigate — SPA
+        výměna stránky by v <head> nechala styly obou layoutů (Livewire staré <style>
+        neodebírá); skript před @livewireScripts proto wire:navigate ze serverem
+        vykreslených odkazů odebere, mezi /v2 stránkami se chodí normálním načtením,
+      • noindex vynucuje x-seo níže podle routy (home.v2, v2.*),
+      • „Původní web" v patičce vede na stejnou stránku ve starém designu,
+      • kotvy, preload hero fotky a mapa routy jsou navázané na home.v2 / v2.* — při
+        přepnutí nového designu na ostré adresy je přepni.
 --}}
 <!DOCTYPE html>
 <html lang="cs">
@@ -20,7 +22,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ $title ?? 'Judo Club Raion-ryu | Kódókan Judo Praha 8 & Vodochody' }}</title>
 
-<x-seo :title="$title ?? null" :description="$metaDescription ?? null" :noindex="$noindex ?? false" />
+{{-- Náhled /v2 je vždy noindex podle routy — nespoléhá na to, že ho každá stránka nastaví. --}}
+<x-seo :title="$title ?? null" :description="$metaDescription ?? null" :noindex="($noindex ?? false) || request()->routeIs('home.v2', 'v2.*')" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -863,6 +866,15 @@
   // na layoutu `landing` (viz poznámka nahoře).
   $onHome = request()->routeIs('home.v2');
   $homeUrl = $onHome ? '' : route('home.v2');
+  // aria-current="page" pro odkaz na stránku, na které právě jsme.
+  $current = fn (string $route) => request()->routeIs($route) ? 'aria-current="page"' : '';
+  // „Původní web" vede na stejnou stránku ve starém designu.
+  $originalRoutes = [
+      'v2.instructors' => 'instructors', 'v2.children' => 'children', 'v2.events' => 'events',
+      'v2.pricing' => 'pricing', 'v2.gallery' => 'gallery', 'v2.downloads' => 'downloads',
+      'v2.masters-stay' => 'kodokan.masters-stay', 'v2.cookies' => 'cookies',
+  ];
+  $originalUrl = route($originalRoutes[request()->route()?->getName()] ?? 'home');
 @endphp
 <a class="skip-link" href="#main-content">Přeskočit na obsah</a>
 
@@ -874,12 +886,12 @@
     </a>
     <nav class="site-nav" aria-label="Hlavní navigace">
       <a href="{{ $homeUrl }}#judo">Judo</a>
-      <a href="{{ route('instructors') }}">Trenéři</a>
-      <a href="{{ route('children') }}">Děti</a>
+      <a href="{{ route('v2.instructors') }}" {!! $current('v2.instructors') !!}>Trenéři</a>
+      <a href="{{ route('v2.children') }}" {!! $current('v2.children') !!}>Děti</a>
       <a href="{{ $homeUrl }}#rozvrh">Rozvrh</a>
-      <a href="{{ route('pricing') }}">Ceník</a>
-      <a href="{{ route('events') }}">Akce</a>
-      <a href="{{ route('gallery') }}">Galerie</a>
+      <a href="{{ route('v2.pricing') }}" {!! $current('v2.pricing') !!}>Ceník</a>
+      <a href="{{ route('v2.events') }}" {!! $current('v2.events') !!}>Akce</a>
+      <a href="{{ route('v2.gallery') }}" {!! $current('v2.gallery') !!}>Galerie</a>
     </nav>
     <div class="site-header-right">
       <a class="site-phone" href="tel:+420777166156">+420&nbsp;777&nbsp;166&nbsp;156</a>
@@ -895,13 +907,13 @@
   <div class="mobile-menu-inner">
     <button type="button" class="mobile-menu-close" id="mobile-menu-close" aria-label="Zavřít menu">&times;</button>
     <a href="{{ $homeUrl }}#judo">Judo</a>
-    <a href="{{ route('instructors') }}">Trenéři</a>
-    <a href="{{ route('children') }}">Tréninky dětí</a>
+    <a href="{{ route('v2.instructors') }}" {!! $current('v2.instructors') !!}>Trenéři</a>
+    <a href="{{ route('v2.children') }}" {!! $current('v2.children') !!}>Tréninky dětí</a>
     <a href="{{ $homeUrl }}#rozvrh">Rozvrh</a>
-    <a href="{{ route('pricing') }}">Ceník</a>
-    <a href="{{ route('events') }}">Akce</a>
-    <a href="{{ route('kodokan.masters-stay') }}">Japonští mistři</a>
-    <a href="{{ route('gallery') }}">Galerie</a>
+    <a href="{{ route('v2.pricing') }}" {!! $current('v2.pricing') !!}>Ceník</a>
+    <a href="{{ route('v2.events') }}" {!! $current('v2.events') !!}>Akce</a>
+    <a href="{{ route('v2.masters-stay') }}" {!! $current('v2.masters-stay') !!}>Japonští mistři</a>
+    <a href="{{ route('v2.gallery') }}" {!! $current('v2.gallery') !!}>Galerie</a>
     <a href="{{ $homeUrl }}#kontakt">Kontakt</a>
     <a class="mobile-menu-phone" href="tel:+420777166156">+420&nbsp;777&nbsp;166&nbsp;156</a>
     <button type="button" class="btn-primary mobile-menu-cta" data-inquiry>První trénink zdarma</button>
@@ -932,13 +944,13 @@
       <div>
         <div class="footer-col-title">Klub</div>
         <div class="footer-links">
-          <a href="{{ route('instructors') }}">Trenéři</a>
-          <a href="{{ route('children') }}">Tréninky dětí</a>
-          <a href="{{ route('pricing') }}">Ceník</a>
-          <a href="{{ route('events') }}">Akce</a>
-          <a href="{{ route('kodokan.masters-stay') }}">Pobyt japonských mistrů</a>
-          <a href="{{ route('gallery') }}">Galerie</a>
-          <a href="{{ route('downloads') }}">Ke stažení</a>
+          <a href="{{ route('v2.instructors') }}" {!! $current('v2.instructors') !!}>Trenéři</a>
+          <a href="{{ route('v2.children') }}" {!! $current('v2.children') !!}>Tréninky dětí</a>
+          <a href="{{ route('v2.pricing') }}" {!! $current('v2.pricing') !!}>Ceník</a>
+          <a href="{{ route('v2.events') }}" {!! $current('v2.events') !!}>Akce</a>
+          <a href="{{ route('v2.masters-stay') }}" {!! $current('v2.masters-stay') !!}>Pobyt japonských mistrů</a>
+          <a href="{{ route('v2.gallery') }}" {!! $current('v2.gallery') !!}>Galerie</a>
+          <a href="{{ route('v2.downloads') }}">Ke stažení</a>
         </div>
       </div>
       <div>
@@ -948,14 +960,14 @@
           <a href="https://www.instagram.com/raion_ryu_judo_club_praha" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span><span class="visually-hidden"> (otevře se v novém okně)</span></a>
           <a href="https://www.facebook.com/profile.php?id=100063623530603" target="_blank" rel="noopener">Facebook <span aria-hidden="true">↗</span><span class="visually-hidden"> (otevře se v novém okně)</span></a>
           <a href="https://www.tiktok.com/@rubinekfilip" target="_blank" rel="noopener">TikTok <span aria-hidden="true">↗</span><span class="visually-hidden"> (otevře se v novém okně)</span></a>
-          <a href="{{ route('home') }}">Původní web</a>
+          <a href="{{ $originalUrl }}">Původní web</a>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© {{ date('Y') }} ŠKOLA BOJOVÝCH UMĚNÍ – RUBIDÓ, z.s., Svažitá 52, 273 09 Kladno, IČ 24925454</span>
       <span class="footer-bottom-links">
-        <a class="footer-cookie-settings" href="{{ route('cookies') }}">Cookies</a>
+        <a class="footer-cookie-settings" href="{{ route('v2.cookies') }}">Cookies</a>
         <a class="footer-credit" href="https://itvoriste.cz" target="_blank" rel="noopener">Vytvořilo itvoriste.cz</a>
       </span>
     </div>

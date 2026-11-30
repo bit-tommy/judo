@@ -101,9 +101,10 @@ class HomeV2Test extends TestCase
     {
         $html = $this->get('/v2')->getContent();
 
-        // Jediný wire:navigate ve vykresleném HTML je odkaz v cookie liště (sdílená komponenta);
-        // ten layout odebere skriptem před startem Livewire.
-        $this->assertSame(1, preg_match_all('/<a [^>]*wire:navigate/', $html));
+        // Žádný odkaz s wire:navigate (cookie lišta ho v náhledu vynechá); pojistkou je skript
+        // layoutu, který by ho ze serverem vykresleného DOM odebral před startem Livewire.
+        $this->assertSame(0, preg_match_all('/<a [^>]*wire:navigate/', $html));
         $this->assertStringContainsString("removeAttribute('wire:navigate')", $html);
+        $this->assertStringContainsString('href="'.route('v2.cookies').'"', $html);
     }
 }

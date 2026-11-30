@@ -9,9 +9,18 @@
 
     Pozn.: PHP píšeme jen jedním blokem; blokovou a inline formu PHP direktivy
     ve stejném souboru nemíchat — Blade by oba úseky spojil v jeden.
+
+    link-prefix="/v2": odkazy v odpovědích na stránky webu (href="/cenik") dostanou
+    předponu, ať náhled nového designu neodkazuje na staré stránky. Kotvy (#…) zůstávají.
 --}}
+@props(['linkPrefix' => ''])
 @php
-    $faq = config('content.faq', []);
+    $faq = collect(config('content.faq', []))
+        ->map(fn (array $item) => [
+            ...$item,
+            'a' => $linkPrefix === '' ? $item['a'] : str_replace('href="/', 'href="'.$linkPrefix.'/', $item['a']),
+        ])
+        ->all();
 
     // JSON-LD stavíme zde (uvnitř PHP bloku Blade neskenuje direktivy, takže
     // klíče '@context' / '@type' nepadnou za oběť direktivám) – jako <x-seo>.

@@ -30,7 +30,21 @@
 @endphp
 
 @if ($certUrls->isNotEmpty())
-<div class="cert" x-data="{ open: false, i: 0, imgs: @js($certUrls->all()), alt: @js($altBase) }"
+{{-- __inertAllExcept / __releaseInert dodává layout cinematic (zámek stránky i Lenisu pod modálem);
+     ve starém layoutu neexistují a modál funguje jako dřív. --}}
+<div class="cert" x-data="{
+       open: false, i: 0, imgs: @js($certUrls->all()), alt: @js($altBase), returnFocus: null,
+       onOpen(modalEl) {
+         this.returnFocus = document.activeElement;
+         if (window.__inertAllExcept) window.__inertAllExcept(modalEl);
+         this.$nextTick(() => this.$refs.certClose && this.$refs.certClose.focus());
+       },
+       onClose() {
+         if (window.__releaseInert) window.__releaseInert();
+         if (this.returnFocus && this.returnFocus.isConnected) this.returnFocus.focus();
+       },
+     }"
+     x-init="$watch('open', (v) => v ? onOpen($refs.certModal) : onClose())"
      @keydown.escape.window="open = false">
   <button type="button" class="cert-btn" @click="open = true; i = 0">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -41,10 +55,10 @@
     <span class="cert-btn-count">{{ $certUrls->count() }}</span>
   </button>
 
-  <div class="cert-modal" x-show="open" x-cloak x-transition.opacity
+  <div class="cert-modal" x-ref="certModal" x-show="open" x-cloak x-transition.opacity
        @click.self="open = false" role="dialog" aria-modal="true" aria-label="{{ $altBase }}">
     <div class="cert-modal-box">
-      <button type="button" class="cert-close" @click="open = false" aria-label="Zavřít">&times;</button>
+      <button type="button" class="cert-close" x-ref="certClose" @click="open = false" aria-label="Zavřít">&times;</button>
       <div class="cert-stage">
         <button type="button" class="cert-nav cert-prev" x-show="imgs.length > 1"
                 @click="i = (i - 1 + imgs.length) % imgs.length" aria-label="Předchozí certifikát">&lsaquo;</button>

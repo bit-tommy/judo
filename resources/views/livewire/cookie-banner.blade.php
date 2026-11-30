@@ -25,9 +25,13 @@ new class extends Component
     /** Návštěvník už volbu udělal → lišta se nevykresluje. */
     public bool $decided = false;
 
+    /** Lišta je v náhledu nového designu (/v2): odkaz vede na /v2/cookies a bez wire:navigate. */
+    public bool $onPreview = false;
+
     public function mount(): void
     {
         $this->decided = CookieConsent::fromRequest(request()) !== null;
+        $this->onPreview = request()->routeIs('home.v2', 'v2.*');
     }
 
     public function acceptAll(): void
@@ -65,7 +69,7 @@ new class extends Component
     <div class="cookie-bar" role="region" aria-label="Nastavení cookies">
       <div class="cookie-bar-text">
         <strong class="cookie-bar-title">Cookies na tomto webu</strong>
-        <p>Nezbytné cookies drží web v chodu. Navíc bychom rádi anonymně počítali návštěvnost – ale jen s vaším souhlasem. Žádné reklamy ani sledování napříč weby. <a href="{{ route('cookies') }}" wire:navigate>Více o cookies</a></p>
+        <p>Nezbytné cookies drží web v chodu. Navíc bychom rádi anonymně počítali návštěvnost – ale jen s vaším souhlasem. Žádné reklamy ani sledování napříč weby. <a href="{{ $onPreview ? route('v2.cookies') : route('cookies') }}" @unless ($onPreview) wire:navigate @endunless>Více o cookies</a></p>
       </div>
       <div class="cookie-bar-actions">
         <button type="button" class="btn-primary" wire:click="acceptAll" wire:loading.attr="disabled">Přijmout vše</button>

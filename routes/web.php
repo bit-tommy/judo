@@ -11,7 +11,18 @@ use Livewire\Volt\Volt;
 Volt::route('/', 'pages.home-page')->name('home');
 
 // Náhled nového designu (layout cinematic) ke schválení klientem — noindex, mimo sitemap.
+// Stejné adresy jako živé stránky, jen s předponou /v2.
 Volt::route('/v2', 'pages.home-v2')->name('home.v2');
+Route::prefix('v2')->name('v2.')->group(function () {
+    Volt::route('/instruktori', 'pages.v2.instruktori')->name('instructors');
+    Volt::route('/treninky-deti', 'pages.v2.deti')->name('children');
+    Volt::route('/akce', 'pages.v2.akce')->name('events');
+    Volt::route('/cenik', 'pages.v2.cenik')->name('pricing');
+    Volt::route('/galerie', 'pages.v2.galerie')->name('gallery');
+    Volt::route('/ke-stazeni', 'pages.v2.ke-stazeni')->name('downloads');
+    Volt::route('/pobyt-japonskych-mistru', 'pages.v2.pobyt-mistru')->name('masters-stay');
+    Volt::route('/cookies', 'pages.v2.cookies')->name('cookies');
+});
 
 // Dynamický sitemap – jen živé (neredirektující) stránky.
 Route::get('/sitemap.xml', function () {

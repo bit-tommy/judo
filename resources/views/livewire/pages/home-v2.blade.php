@@ -260,7 +260,7 @@ $slides = [
             Náš oddíl vznikl v září 2010 pod vedením senseie Filipa Rubínka, který osobně studoval pod japonskými
             mistry včetně velmistra Koshira Tanaky (10. dan), u nějž dosáhl titulu <em>Renshi</em> a hodnosti 6. dan.
           </p>
-          <p class="rodokmen-annotation"><a href="{{ route('instructors') }}">Naši trenéři</a></p>
+          <p class="rodokmen-annotation"><a href="{{ route('v2.instructors') }}">Naši trenéři</a></p>
         </li>
 
         <li class="rodokmen-stop has-media">
@@ -323,7 +323,7 @@ $slides = [
       </div>
       <h3>Judo pro děti</h3>
       <p class="about-body">Od 5 let. Tréninky jsou přizpůsobeny věku, vedeny hravou formou a zaměřeny na postupné budování techniky.</p>
-      <a class="practice-link" href="{{ route('children') }}">Tréninky dětí <span aria-hidden="true">→</span></a>
+      <a class="practice-link" href="{{ route('v2.children') }}">Tréninky dětí <span aria-hidden="true">→</span></a>
     </article>
 
     <article class="practice-card">
@@ -333,7 +333,7 @@ $slides = [
       </div>
       <h3>Mládež a dospělí</h3>
       <p class="about-body">Tradiční Kódókan Judo s možností soutěže — techniky v postoji i na zemi, kata i sebeobrana Goshin Jutsu.</p>
-      <a class="practice-link" href="{{ route('pricing') }}">Ceník <span aria-hidden="true">→</span></a>
+      <a class="practice-link" href="{{ route('v2.pricing') }}">Ceník <span aria-hidden="true">→</span></a>
     </article>
 
     <article class="practice-card">
@@ -430,7 +430,7 @@ $slides = [
         <p class="master-body">{{ $body }}</p>
       </article>
     @endforeach
-    <a class="master-cell master-more" href="{{ route('kodokan.masters-stay') }}">
+    <a class="master-cell master-more" href="{{ route('v2.masters-stay') }}">
       <span class="master-dan">Galerie &amp; profily</span>
       <span class="master-name">Pobyt japonských mistrů u nás</span>
       <span class="master-more-arrow" aria-hidden="true">→</span>
@@ -553,7 +553,7 @@ $slides = [
 
 <!-- ─── FAQ ────────────────────────────────────────────────────────────── -->
 <section id="faq" class="section frame">
-  <x-ui.faq />
+  <x-ui.faq link-prefix="/v2" />
 </section>
 
 <!-- ─── PARTNEŘI ───────────────────────────────────────────────────────── -->

@@ -18,8 +18,8 @@ use Livewire\Volt\Component;
  * Náhled nového designu (/v2, layout cinematic) má formulář jednou v layoutu
  * v <dialog> a vkládá kalendář s :inline-form="false": formulář se pod
  * kalendářem nevykreslí, „Objednat" je [data-inquiry] spouštěč dialogu
- * (typ i datum předvyplní layout) a odkazy jsou bez wire:navigate, protože
- * ostatní stránky jsou na jiném layoutu.
+ * (typ i datum předvyplní layout) a odkaz na akce vede na /v2/akce bez
+ * wire:navigate (staré stránky jsou na jiném layoutu).
  */
 new class extends Component
 {
@@ -144,7 +144,7 @@ new class extends Component
             <div class="detail-train-loc">
               <span x-text="ev.dates"></span><span x-show="ev.place"> · <span x-text="ev.place"></span></span>
             </div>
-            <a class="detail-book" href="{{ route('events') }}" @if ($inlineForm) wire:navigate @endif>Více o akcích &rarr;</a>
+            <a class="detail-book" href="{{ $inlineForm ? route('events') : route('v2.events') }}" @if ($inlineForm) wire:navigate @endif>Více o akcích &rarr;</a>
           </div>
         </template>
 
