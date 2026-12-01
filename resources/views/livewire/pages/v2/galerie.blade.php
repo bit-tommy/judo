@@ -19,13 +19,9 @@ class extends Component {
     {
         $g = config('content.gallery', ['categories' => [], 'albums' => []]);
 
-        // Alba ze scraperu (config) + alba nahraná přes administraci (DB).
-        // Obě sady mají identický tvar pole, klientský JS se nemění.
-        $albums = collect($g['albums'])
-            ->concat(\App\Models\GalleryAlbum::query()->get()->map(fn ($a) => $a->toPublicArray()))
-            ->sortByDesc('year')
-            ->values()
-            ->all();
+        // Alba ze scraperu (config) + alba nahraná přes administraci (DB), od nejnovějších
+        // podle roku a měsíce. Obě sady mají identický tvar pole, klientský JS se nemění.
+        $albums = \App\Support\GalleryAlbums::newestFirst();
 
         // Counts for the filter chips (computed server-side).
         $catCounts = [];
