@@ -9,6 +9,7 @@ use Livewire\Attributes\{Layout, Title};
  * Jediná změna ve skriptu: zámek stránky pod overlayem/lightboxem jde přes
  * window.__inertAllExcept / __releaseInert z layoutu cinematic (zastaví i Lenis).
  * Wrapper si drží třídu .galerie-page — skript podle ní hledá všechny prvky.
+ * Seznam a pořadí alb (od nejnovějších) dává App\Support\GalleryAlbums, stejně jako živé stránce.
  */
 new #[Layout('components.layouts.cinematic', [
     'metaDescription' => 'Fotogalerie a videa Judo Clubu Raion-ryu – semináře, soustředění, tábory, závody, ukázky a pobyty japonských mistrů od roku 2010.',
