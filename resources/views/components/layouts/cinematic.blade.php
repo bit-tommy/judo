@@ -160,7 +160,7 @@
     width: min(1240px, calc(100% - 48px)); margin-inline: auto;
   }
   .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; flex: none; }
-  .brand img { width: 40px; height: 40px; border-radius: 50%; flex: none; background: #fff; }
+  .brand img { width: 44px; height: 44px; border-radius: 50%; flex: none; background: #fff; }
   .brand-text { font-family: var(--display); line-height: 1.05; }
   .brand-text strong { display: block; font-size: 18px; font-weight: 800; letter-spacing: -.01em; text-transform: uppercase; }
   .brand-text small { display: block; font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: .02em; color: var(--ink-mid); text-transform: none; }
@@ -179,8 +179,7 @@
   .site-phone:hover { color: var(--accent-muted); }
   .menu-toggle {
     display: none; margin-left: auto; background: none; border: none; cursor: pointer;
-    font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .06em;
-    text-transform: uppercase; color: var(--ink); padding: 10px 4px;
+    font-family: var(--sans); font-size: 24px; line-height: 1; color: var(--ink); padding: 8px 4px;
   }
 
   /* ─── MOBILE MENU (nav hidden panel, ne dialog) ─────────────────────── */
@@ -208,12 +207,15 @@
     position: absolute; top: 20px; right: 20px; width: 44px; height: 44px;
     background: none; border: none; font-size: 30px; line-height: 1; cursor: pointer; color: var(--ink);
   }
-  .mobile-menu a {
-    font-family: var(--display); font-weight: 800; font-size: 28px; text-transform: uppercase;
-    text-decoration: none; color: var(--ink); padding: 14px 0; border-bottom: 1px solid var(--rule);
+  .mobile-menu a:not(.btn-primary):not(.btn-ghost) {
+    font-family: var(--display); font-weight: 800; font-size: 22px; text-transform: uppercase;
+    text-decoration: none; color: var(--ink); padding: 10px 0; border-bottom: 1px solid var(--rule);
   }
+  .mobile-menu-group { font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-mid); margin: 20px 0 0; }
+  .mobile-menu-group:first-of-type { margin-top: 0; }
   .mobile-menu-phone { font-family: var(--sans) !important; font-weight: 600 !important; font-size: 16px !important; text-transform: none !important; }
   .mobile-menu-cta { margin-top: 28px; width: 100%; }
+  .mobile-menu-cta-alt { margin-top: 10px; width: 100%; }
 
   /* ─── HERO ───────────────────────────────────────────────────────────── */
   /* Slideshow jako pozadí vpravo (60 %), text na krémovém scrimu vlevo —
@@ -689,9 +691,17 @@
 
   /* ─── FOOTER ─────────────────────────────────────────────────────────── */
   .site-footer { background: var(--ink-black); color: rgba(255,255,255,.7); }
-  .footer-top { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; padding-block: 72px 40px; }
+  .footer-top { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; padding-block: 72px 40px; }
   .footer-brand { display: flex; align-items: center; gap: 14px; }
-  .footer-brand img { width: 40px; height: 40px; border-radius: 50%; }
+  .footer-brand img { width: 52px; height: 52px; border-radius: 50%; flex: none; background: #fff; }
+  .footer-logo { font-family: var(--display); font-size: 18px; font-weight: 800; text-transform: uppercase; line-height: 1.2; color: #fff; max-width: 34ch; }
+  .footer-social { display: flex; gap: 8px; margin-top: 24px; }
+  .footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.75); transition: color .12s ease-out, border-color .12s ease-out; }
+  .footer-social a:hover { color: #fff; border-color: rgba(255,255,255,.6); }
+  .footer-social svg { width: 16px; height: 16px; }
+  .footer-top > .footer-links { display: grid; grid-template-columns: repeat(2, max-content); gap: 4px 48px; align-content: start; justify-content: end; }
+  .footer-bottom-links a { display: inline-block; padding: 6px 0; color: rgba(255,255,255,.7); text-decoration: underline; text-underline-offset: 3px; transition: color .12s ease-out; }
+  .footer-bottom-links a:hover { color: #fff; }
   .footer-brand-text { font-family: var(--display); line-height: 1.1; }
   .footer-brand-text strong { display: block; font-size: 18px; font-weight: 800; text-transform: uppercase; color: #fff; }
   .footer-brand-text small { display: block; font-family: var(--sans); font-size: 12px; color: rgba(255,255,255,.5); }
@@ -713,7 +723,10 @@
   }
   .footer-cookie-settings:hover, .footer-credit:hover { color: #fff; }
   .footer-links small { font-size: 12px; color: rgba(255,255,255,.5); }
-  @media (max-width: 780px) { .footer-top { grid-template-columns: 1fr; gap: 32px; padding-block: 56px 32px; } }
+  @media (max-width: 780px) {
+    .footer-top { grid-template-columns: 1fr; gap: 32px; padding-block: 56px 32px; }
+    .footer-top > .footer-links { justify-content: start; }
+  }
 
   /* ─── INQUIRY DIALOG (styly formuláře sdíleného inquiry-form Livewire komponenty) ── */
   #inquiry-dialog {
@@ -880,43 +893,52 @@
 
 <header class="site-header" id="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="{{ route('home.v2') }}" aria-label="Judo Club Raion-ryu — úvodní stránka">
-      <img src="{{ asset('images/logo-praha.jpeg') }}" alt="" width="40" height="40">
-      <span class="brand-text"><strong>Raion-ryu</strong><small>Judo Praha 8 &amp; Vodochody</small></span>
+    <a class="brand" href="{{ route('home.v2') }}" aria-label="Judo Club Raion-ryu">
+      <img src="{{ asset('images/logo-praha.jpeg') }}" alt="" width="44" height="44">
     </a>
+    {{-- Popisky odkazů 1:1 z navigace živého webu (x-ui.landing-nav), jen bez rozbalovacích nabídek. --}}
     <nav class="site-nav" aria-label="Hlavní navigace">
       <a href="{{ $homeUrl }}#judo">Judo</a>
       <a href="{{ route('v2.instructors') }}" {!! $current('v2.instructors') !!}>Trenéři</a>
-      <a href="{{ route('v2.children') }}" {!! $current('v2.children') !!}>Děti</a>
-      <a href="{{ $homeUrl }}#rozvrh">Rozvrh</a>
+      <a href="{{ route('v2.children') }}" {!! $current('v2.children') !!}>Tréninky dětí</a>
       <a href="{{ route('v2.pricing') }}" {!! $current('v2.pricing') !!}>Ceník</a>
       <a href="{{ route('v2.events') }}" {!! $current('v2.events') !!}>Akce</a>
       <a href="{{ route('v2.gallery') }}" {!! $current('v2.gallery') !!}>Galerie</a>
+      <a href="{{ $homeUrl }}#kontakt">Kontakt</a>
     </nav>
     <div class="site-header-right">
-      <a class="site-phone" href="tel:+420777166156">+420&nbsp;777&nbsp;166&nbsp;156</a>
+      <a class="site-phone" href="tel:+420777166156">777 166 156</a>
       <button type="button" class="btn-primary btn-sm" data-inquiry>První trénink zdarma</button>
     </div>
-    <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">☰</button>
   </div>
 </header>
 {{-- V normálním toku dokumentu (mimo position:fixed hlavičku), aby IntersectionObserver skutečně zaznamenal odscrollování. --}}
 <div id="nav-sentinel" style="height:1px;" aria-hidden="true"></div>
 
+{{-- Mobilní menu: položky a pořadí jako mobilní navigace živého webu (Judo ▾, Techniky, …, Japonsko ▾, …). --}}
 <nav id="mobile-menu" class="mobile-menu" aria-label="Mobilní navigace" hidden>
   <div class="mobile-menu-inner">
-    <button type="button" class="mobile-menu-close" id="mobile-menu-close" aria-label="Zavřít menu">&times;</button>
-    <a href="{{ $homeUrl }}#judo">Judo</a>
+    <button type="button" class="mobile-menu-close" id="mobile-menu-close" aria-label="Zavřít menu">✕</button>
+    <p class="mobile-menu-group">Judo</p>
     <a href="{{ route('v2.instructors') }}" {!! $current('v2.instructors') !!}>Trenéři</a>
-    <a href="{{ route('v2.children') }}" {!! $current('v2.children') !!}>Tréninky dětí</a>
-    <a href="{{ $homeUrl }}#rozvrh">Rozvrh</a>
-    <a href="{{ route('v2.pricing') }}" {!! $current('v2.pricing') !!}>Ceník</a>
+    <a href="{{ route('home.v2') }}">Úvod</a>
     <a href="{{ route('v2.events') }}" {!! $current('v2.events') !!}>Akce</a>
-    <a href="{{ route('v2.masters-stay') }}" {!! $current('v2.masters-stay') !!}>Japonští mistři</a>
+    <a href="{{ $homeUrl }}#judo">Historie</a>
+    <a href="{{ route('v2.downloads') }}" {!! $current('v2.downloads') !!}>Klub – ke stažení</a>
+    <a href="{{ $homeUrl }}#techniky">Techniky</a>
+    <a href="{{ route('v2.children') }}" {!! $current('v2.children') !!}>Tréninky dětí</a>
+    <a href="{{ route('v2.pricing') }}" {!! $current('v2.pricing') !!}>Ceník</a>
+    <p class="mobile-menu-group">Japonsko</p>
+    <a href="{{ $homeUrl }}#mistri">Japonští mistři u nás</a>
+    <a href="{{ route('v2.masters-stay') }}" {!! $current('v2.masters-stay') !!}>Pobyt mistrů u nás</a>
+    <a href="{{ $homeUrl }}#japonsko">Trénink v Japonsku</a>
     <a href="{{ route('v2.gallery') }}" {!! $current('v2.gallery') !!}>Galerie</a>
     <a href="{{ $homeUrl }}#kontakt">Kontakt</a>
-    <a class="mobile-menu-phone" href="tel:+420777166156">+420&nbsp;777&nbsp;166&nbsp;156</a>
+    <a href="{{ $homeUrl }}#faq">FAQ</a>
+    <a class="mobile-menu-phone" href="tel:+420777166156">777 166 156</a>
     <button type="button" class="btn-primary mobile-menu-cta" data-inquiry>První trénink zdarma</button>
+    <a class="btn-ghost mobile-menu-cta-alt" href="{{ $homeUrl }}#kontakt">Přijďte trénovat</a>
   </div>
 </nav>
 
@@ -924,50 +946,42 @@
 {{ $slot }}
 </main>
 
+{{-- Patička: texty a odkazy 1:1 z patičky živého webu (x-ui.landing-footer); navíc jen „Původní web" pro náhled. --}}
 <footer class="site-footer">
   <div class="frame">
     <div class="footer-top">
       <div>
         <div class="footer-brand">
-          <img src="{{ asset('images/logo-praha.jpeg') }}" alt="" width="40" height="40" loading="lazy" decoding="async">
-          <span class="footer-brand-text"><strong>Raion-ryu</strong><small>Judo Praha 8 &amp; Vodochody</small></span>
+          <img src="{{ asset('images/logo-praha.jpeg') }}" alt="" width="52" height="52" loading="lazy" decoding="async">
+          <div class="footer-logo">Škola Bojových Umění Rubidó · JC Raion-Ryu/Taijutsu · od roku 2010</div>
         </div>
-        <div class="footer-contact" style="margin-top:24px;">
-          Škola bojových umění Rubidó<br>
-          Oddíl JC Raion-Ryu · od roku 2010<br>
-          Filip Rubínek, Renshi — vedoucí trenér<br>
-          <a href="tel:+420777166156">+420&nbsp;777&nbsp;166&nbsp;156</a><br>
-          Za Invalidovnou 579/3, Praha 8<br>
-          Průběžná 50, Vodochody
-        </div>
-      </div>
-      <div>
-        <div class="footer-col-title">Klub</div>
-        <div class="footer-links">
-          <a href="{{ route('v2.instructors') }}" {!! $current('v2.instructors') !!}>Trenéři</a>
-          <a href="{{ route('v2.children') }}" {!! $current('v2.children') !!}>Tréninky dětí</a>
-          <a href="{{ route('v2.pricing') }}" {!! $current('v2.pricing') !!}>Ceník</a>
-          <a href="{{ route('v2.events') }}" {!! $current('v2.events') !!}>Akce</a>
-          <a href="{{ route('v2.masters-stay') }}" {!! $current('v2.masters-stay') !!}>Pobyt japonských mistrů</a>
-          <a href="{{ route('v2.gallery') }}" {!! $current('v2.gallery') !!}>Galerie</a>
-          <a href="{{ route('v2.downloads') }}">Ke stažení</a>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/raion_ryu_judo_club_praha" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=100063623530603" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047v-2.66c0-3.025 1.791-4.697 4.533-4.697 1.313 0 2.686.235 2.686.235v2.97h-1.514c-1.491 0-1.956.93-1.956 1.886v2.266h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@rubinekfilip" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </a>
         </div>
       </div>
-      <div>
-        <div class="footer-col-title">Další odkazy</div>
-        <div class="footer-links">
-          <a href="https://www.sebeobranapraha.eu" target="_blank" rel="noopener">Hiko-ryu Taijutsu <span aria-hidden="true">↗</span><span class="visually-hidden"> (otevře se v novém okně)</span><br><small>sebeobranapraha.eu</small></a>
-          <a href="https://www.instagram.com/raion_ryu_judo_club_praha" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span><span class="visually-hidden"> (otevře se v novém okně)</span></a>
-          <a href="https://www.facebook.com/profile.php?id=100063623530603" target="_blank" rel="noopener">Facebook <span aria-hidden="true">↗</span><span class="visually-hidden"> (otevře se v novém okně)</span></a>
-          <a href="https://www.tiktok.com/@rubinekfilip" target="_blank" rel="noopener">TikTok <span aria-hidden="true">↗</span><span class="visually-hidden"> (otevře se v novém okně)</span></a>
-          <a href="{{ $originalUrl }}">Původní web</a>
-        </div>
+      <div class="footer-links">
+        <a href="{{ $homeUrl }}#judo">Judo</a>
+        <a href="{{ $homeUrl }}#techniky">Techniky</a>
+        <a href="{{ route('v2.masters-stay') }}" {!! $current('v2.masters-stay') !!}>Pobyt mistrů</a>
+        <a href="{{ route('v2.gallery') }}" {!! $current('v2.gallery') !!}>Galerie</a>
+        <a href="{{ route('v2.downloads') }}" {!! $current('v2.downloads') !!}>Ke stažení</a>
+        <a href="{{ $homeUrl }}#kontakt">Kontakt</a>
+        <a href="{{ $homeUrl }}#faq">FAQ</a>
+        <a class="footer-cookie-settings" href="{{ route('v2.cookies') }}" {!! $current('v2.cookies') !!}>Cookies</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© {{ date('Y') }} ŠKOLA BOJOVÝCH UMĚNÍ – RUBIDÓ, z.s., Svažitá 52, 273 09 Kladno, IČ 24925454</span>
+      <span>© {{ date('Y') }} ŠKOLA BOJOVÝCH UMĚNÍ – RUBIDÓ, z.s.</span>
       <span class="footer-bottom-links">
-        <a class="footer-cookie-settings" href="{{ route('v2.cookies') }}">Cookies</a>
+        <a href="{{ $originalUrl }}">Původní web</a>
         <a class="footer-credit" href="https://itvoriste.cz" target="_blank" rel="noopener">Vytvořilo itvoriste.cz</a>
       </span>
     </div>

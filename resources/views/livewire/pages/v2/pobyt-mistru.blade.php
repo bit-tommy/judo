@@ -114,7 +114,7 @@ class extends Component {}; ?>
 <header class="page-head">
   <div class="frame">
     <p class="section-eyebrow">Od roku 2004</p>
-    <h1>Pobyt japonských<br>mistrů u nás.</h1>
+    <h1>Pobyt japonských<br>mistrů u nás</h1>
     <p class="page-lead lead">
       Tréninkové pobyty mistrů, kteří přinášejí tradiční Judo přímo z Japonska. Díky nim vedeme náš oddíl jiným směrem než ryze sportovním — cestou úcty, techniky a hloubky.
     </p>
@@ -123,9 +123,6 @@ class extends Component {}; ?>
     <div class="page-photo-frame">
       <x-ui.picture name="mistri-hero" :widths="[700, 1100, 1400]" sizes="100vw" :width="1400" :height="787"
                     alt="Praha hombu dojo 2022 — společná fotka v kimonech" :eager="true" img-style="object-position: 50% 55%;" />
-    </div>
-    <div class="hero-plaque-frame frame">
-      <p class="hero-plaque">Praha hombu dojo 2022.</p>
     </div>
   </div>
 </header>
@@ -150,7 +147,7 @@ class extends Component {}; ?>
         <h3 class="master-name">Toshikazu Okada Sensei</h3>
         <div class="master-specialty">Judo-Kata · Ne-waza</div>
         <p class="master-body">
-          Byl přímým žákem <strong>Tsunatany Ody senseie</strong> — mistra, který spolupracoval s Jigorem Kanem při zakládání Kódókanu, „kolébky juda“. Sensei Okada se specializoval na výuku Judo-Kata a techniky Ne-waza, tedy boj na zemi: držení, škrcení, páčení, přechody, úniky a kombinace.
+          Byl přímým žákem <strong>Tsunatany Ody senseie</strong> — mistra, který spolupracoval s Jigorem Kanem při zakládání Kódókanu, „kolébky juda". Sensei Okada se specializoval na výuku Judo-Kata a techniky Ne-waza, tedy boj na zemi: držení, škrcení, páčení, přechody, úniky a kombinace.
         </p>
         <p class="master-body">
           Rád cestoval po celém světě a vyučoval v řadě škol. V Kódókanu v Tokiu působil jako expert v metodické skupině, která má na starosti výuku Kósen Juda.
@@ -382,7 +379,7 @@ class extends Component {}; ?>
 <section class="band close-band">
   <div class="frame">
     <p class="section-eyebrow" data-reveal>Přijďte na tatami</p>
-    <h2 data-reveal>Trénujte v tradici<br>japonských mistrů.</h2>
+    <h2 data-reveal>Trénujte v tradici<br>japonských mistrů</h2>
     <p data-reveal>Zkušenosti z pobytů japonských mistrů přenášíme přímo do výuky našeho oddílu. Přijďte se podívat — bez závazků.</p>
     <div class="close-actions" data-reveal>
       <a class="btn-white" href="{{ route('home.v2') }}#kontakt">Kontakt &amp; tréninky</a>

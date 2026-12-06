@@ -7,7 +7,7 @@ use Livewire\Volt\Component;
 
 /*
  * Ke stažení v novém designu (náhled /v2/ke-stazeni). PHP část je shodná se živou
- * stránkou pages/ke-stazeni — mění se jen layout a markup.
+ * stránkou pages/ke-stazeni, texty 1:1 — mění se jen layout a markup.
  */
 new #[Layout('components.layouts.cinematic', [
     'metaDescription' => 'Dokumenty Judo Clubu Raion-ryu ke stažení – přihlášky, vnitřní řád, informace pro členy klubu a rodiče.',
@@ -86,9 +86,6 @@ class extends Component {
   .v2-ke-stazeni .note { margin-top: 16px; font-size: 14px; color: var(--ink-mid); display: flex; align-items: center; gap: 10px; }
   .v2-ke-stazeni .note::before { content: ''; display: block; width: 18px; height: 1px; background: var(--accent); flex-shrink: 0; }
 
-  .v2-ke-stazeni .dl-empty { border: 1px dashed var(--rule); padding: 42px 28px; text-align: center; color: var(--ink-mid); font-size: 15px; }
-  .v2-ke-stazeni .dl-empty p { margin-inline: auto; }
-  .v2-ke-stazeni .dl-empty .btn-ghost { margin-top: 20px; }
 
   @media (max-width: 780px) {
     .v2-ke-stazeni .dl-grid { grid-template-columns: 1fr; }
@@ -100,13 +97,14 @@ class extends Component {
 
 <header class="page-head">
   <div class="frame">
-    <h1>Ke stažení.</h1>
+    <p class="section-eyebrow">Klub</p>
+    <h1>Ke stažení</h1>
     <p class="page-lead page-sub">Přihlášky, klubové dokumenty a studijní materiály k technikám. Soubory ve formátu PDF — stačí kliknout a stáhnout.</p>
   </div>
 </header>
 
 <section class="section frame" style="padding-top: 0;">
-  @forelse ($groups as $group)
+  @foreach ($groups as $group)
     <div class="dl-group">
       <div class="dl-group-head">
         <span class="dl-group-num" aria-hidden="true">{{ $group['enum']->number() }}</span>
@@ -117,7 +115,7 @@ class extends Component {
         @foreach ($group['documents'] as $document)
           @if ($document->isExternal())
             <a class="dl-item is-external" href="{{ $document->href() }}" target="_blank" rel="noopener" wire:key="dl-{{ $document->id }}">
-              <span class="dl-ext">WWW</span>
+              <span class="dl-ext" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M8 4H4v12h12v-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 4h5v5M16 4l-7 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               <span class="dl-text">
                 <span class="dl-name">{{ $document->title }}</span>
                 @if ($document->meta)<span class="dl-meta">{{ $document->meta }}</span>@endif
@@ -140,12 +138,7 @@ class extends Component {
         <p class="note">Externí odkazy vedou na stránky Českého svazu juda (czechjudo.org).</p>
       @endif
     </div>
-  @empty
-    <div class="dl-empty" data-reveal>
-      <p>Dokumenty právě připravujeme. Potřebujete přihlášku? Napište nám a pošleme ji.</p>
-      <button type="button" class="btn-ghost" data-inquiry>Napsat nám</button>
-    </div>
-  @endforelse
+  @endforeach
 </section>
 
 </div>

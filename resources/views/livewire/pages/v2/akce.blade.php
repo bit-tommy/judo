@@ -185,7 +185,8 @@ class extends Component {
 
 <header class="page-head">
   <div class="frame">
-    <h1>Akce klubu.</h1>
+    <p class="section-eyebrow">Klub</p>
+    <h1>Akce klubu</h1>
     <p class="page-lead page-sub">Soustředění, turnaje, semináře a pobyty japonských mistrů. Co nás čeká — a co už máme za sebou.</p>
   </div>
 </header>
@@ -194,10 +195,10 @@ class extends Component {
 <section class="section frame" style="padding-top: 0;">
   <h2 class="section-title" data-reveal>Nadcházející akce</h2>
 
+  <p class="ak-sub" data-reveal>{{ $upcoming->count() }} {{ $upcoming->count() === 1 ? 'akce' : ($upcoming->count() >= 2 && $upcoming->count() <= 4 ? 'akce' : 'akcí') }}</p>
   @if ($upcoming->isEmpty())
     <div class="ak-empty" data-reveal>Aktuálně nejsou naplánované žádné akce — sledujte tuto stránku.</div>
   @else
-    <p class="ak-sub" data-reveal>{{ $upcoming->count() }} {{ $upcoming->count() === 1 ? 'akce' : ($upcoming->count() >= 2 && $upcoming->count() <= 4 ? 'akce' : 'akcí') }}</p>
     <div class="ak-list">
       @foreach ($upcoming as $event)
         <article class="ak-item {{ $event->is_main ? 'is-main' : '' }}" wire:key="ak-{{ $event->id }}">
@@ -256,10 +257,10 @@ class extends Component {
   <div class="frame">
     <h2 class="section-title" data-reveal>Proběhlé akce</h2>
 
+    <p class="ak-sub" data-reveal>{{ $pastTotal }} celkem</p>
     @if ($past->isEmpty())
       <div class="ak-empty" data-reveal>Archiv akcí se teprve plní.</div>
     @else
-      <p class="ak-sub" data-reveal>{{ $pastTotal }} celkem</p>
       <div class="ak-past">
         @foreach ($past as $event)
           <div class="ak-past-row" wire:key="ak-past-{{ $event->id }}">

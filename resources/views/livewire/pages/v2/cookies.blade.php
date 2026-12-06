@@ -96,7 +96,6 @@ class extends Component {
 
       <h2>Jaké cookies používáme</h2>
       <table class="table cookie-table">
-        <caption class="visually-hidden">Cookies, které web používá</caption>
         <thead>
           <tr><th scope="col">Cookie</th><th scope="col">K čemu slouží</th><th scope="col">Typ</th><th scope="col">Platnost</th></tr>
         </thead>

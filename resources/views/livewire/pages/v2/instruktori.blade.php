@@ -5,7 +5,7 @@ use Livewire\Volt\Component;
 
 /*
  * Trenéři v novém designu (náhled /v2/instruktori). PHP část je shodná se živou stránkou
- * pages/instruktori — mění se jen layout a markup. Fotky = responzivní sady
+ * pages/instruktori, texty 1:1 — mění se jen layout a markup. Fotky = responzivní sady
  * public/images/v2/instruktori-*, střídá je slideshow layoutu (.slideshow).
  */
 new #[Layout('components.layouts.cinematic', ['metaDescription' => 'Trenéři Judo Clubu Raion-ryu – zkušení trenéři Kódókan Judo a Hiko-ryu Taijutsu, kteří vedou tréninky v Praze 8 a ve Vodochodech.'])]
@@ -73,10 +73,9 @@ class extends Component {}; ?>
   .v2-instruktori .filip-show .slide img { object-position: 50% 25%; }
 
   /* Hodnosti: sazba jako na diplomu, ne ovládací prvek — žádný rámeček, výplň ani hover. */
-  .v2-instruktori .rank-list { display: flex; flex-wrap: wrap; gap: 18px 40px; margin: 0 0 28px; }
-  .v2-instruktori .rank { display: flex; flex-direction: column-reverse; }
-  .v2-instruktori .rank dd { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 1.625rem; line-height: 1.05; letter-spacing: .01em; color: var(--ink); }
-  .v2-instruktori .rank dt { font-size: 14px; line-height: 1.4; color: var(--ink-mid); margin-top: 4px; }
+  .v2-instruktori .grade-badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; }
+  .v2-instruktori .grade-badge { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; line-height: 1; padding: 10px 14px; background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+  .v2-instruktori .grade-badge.alt { background: transparent; color: var(--ink); border-color: var(--rule); }
   .v2-instruktori .li-certs { margin-bottom: 28px; }
   .v2-instruktori .li-intro { font-size: 16px; line-height: 1.75; color: var(--ink-mid); max-width: 62ch; }
   .v2-instruktori .li-intro strong { color: var(--ink); font-weight: 700; }
@@ -105,13 +104,12 @@ class extends Component {}; ?>
   @media (max-width: 640px) { .v2-instruktori .team-grid { grid-template-columns: 1fr; gap: 48px; } }
 
   /* ─── CTA PANEL ─── */
-  .v2-instruktori .inst-cta { display: flex; flex-direction: column; align-items: flex-start; }
-  .v2-instruktori .inst-cta .btn-primary { margin-top: 18px; }
 </style>
 
 <header class="page-head">
   <div class="frame">
-    <h1>Trenéři.</h1>
+    <p class="section-eyebrow">Klub</p>
+    <h1>Trenéři</h1>
     <p class="page-lead page-sub">
       Lidé, kteří předávají tradiční Judo dál. Mistři kata, sebeobrany i práce s dětmi — profesionálové na svém místě
       s osobním přístupem ke každému cvičenci.
@@ -121,6 +119,7 @@ class extends Component {}; ?>
 
 {{-- VEDOUCÍ ŠKOLY: FILIP RUBÍNEK --}}
 <section class="section frame" id="filip" style="padding-top: 0;">
+  <p class="section-eyebrow" data-reveal>Vedoucí školy</p>
   <h2 class="section-title" data-reveal>Filip Rubínek</h2>
   <p class="inst-role" data-reveal>Renshi · Vedoucí školy</p>
 
@@ -141,11 +140,11 @@ class extends Component {}; ?>
     </div>
 
     <div>
-      <dl class="rank-list">
-        <div class="rank"><dt>Hiko-ryu Taijutsu</dt><dd>6. dan</dd></div>
-        <div class="rank"><dt>Kódókan Judo (ČSJu)</dt><dd>3. dan</dd></div>
-        <div class="rank"><dt>Balintawak B3</dt><dd>2. level</dd></div>
-      </dl>
+      <div class="grade-badges">
+        <span class="grade-badge">6. dan · Hiko-ryu Taijutsu</span>
+        <span class="grade-badge alt">3. dan · Kódókan Judo (ČSJu)</span>
+        <span class="grade-badge alt">2. level · Balintawak B3</span>
+      </div>
 
       <div class="li-certs">
         <x-ui.certificates :images="['filip-6dan-hikoryu.jpeg', 'filip-renshi.jpeg', 'filip-3dan-judo.jpeg', 'filip-balintawak.jpeg']" name="Filip Rubínek" />
@@ -212,15 +211,6 @@ class extends Component {}; ?>
         </article>
       @endforeach
     </div>
-  </div>
-</section>
-
-{{-- CTA --}}
-<section class="section frame">
-  <div class="panel inst-cta" data-reveal>
-    <h3>Trénink s naším týmem</h3>
-    <p>Přijďte si první trénink vyzkoušet zdarma — stačí dorazit.</p>
-    <button type="button" class="btn-primary btn-sm" data-inquiry>Napsat nám</button>
   </div>
 </section>
 
